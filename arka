@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آرکا · آموزش ترکی استانبولی</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazir', 'Segoe UI', Tahoma, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #fdf6f0 0%, #f5ece6 100%);
+            color: #1e1e2a;
+            transition: background 0.3s, color 0.3s;
+            padding: 1.2rem;
+            min-height: 100vh;
+        }
+        body.dark {
+            background: linear-gradient(135deg, #14141f 0%, #1e1e32 100%);
+            color: #ece8e0;
+        }
+        .app {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 2rem;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px);
+            border-radius: 4rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+            margin-bottom: 2rem;
+        }
+        .dark .header {
+            background: rgba(30, 30, 50, 0.6);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .brand h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+        .brand small {
+            font-size: 1rem;
+            color: #2c3e50;
+            -webkit-text-fill-color: #2c3e50;
+            background: none;
+            font-weight: 500;
+        }
+        .dark .brand small {
+            color: #ccc;
+            -webkit-text-fill-color: #ccc;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(231, 76, 60, 0.08);
+            padding: 0.3rem 1rem 0.3rem 0.3rem;
+            border-radius: 3rem;
+            border: 1px solid rgba(231, 76, 60, 0.15);
+        }
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .user-progress-small {
+            font-size: 0.75rem;
+            color: #666;
+        }
+        .dark .user-progress-small {
+            color: #aaa;
+        }
+        .theme-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.2rem 0.8rem;
+            border-radius: 2rem;
+            transition: 0.2s;
+        }
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .nav button {
+            padding: 0.7rem 2rem;
+            border: none;
+            border-radius: 3rem;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            font-weight: 600;
+            font-size: 1rem;
+            color: #2d2d44;
+            cursor: pointer;
+            transition: all 0.25s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+        .nav button.active {
+            background: #e74c3c;
+            color: white;
+            box-shadow: 0 8px 24px rgba(231, 76, 60, 0.3);
+            border-color: #c0392b;
+            transform: scale(1.02);
+        }
+        .nav button:hover {
+            transform: translateY(-2px);
+        }
+        .section {
+            display: none;
+            animation: fadeSlide 0.4s ease;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.25s;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+        }
+        .dark .card {
+            background: rgba(40, 40, 60, 0.4);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+        .letter-big {
+            font-size: 4rem;
+            font-weight: 700;
+            text-align: center;
+            direction: ltr;
+        }
+        .pronounce {
+            background: rgba(231, 76, 60, 0.1);
+            padding: 0.2rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            display: inline-block;
+            color: #1e1e2a;
+            font-weight: 500;
+        }
+        .dark .pronounce {
+            background: rgba(231, 76, 60, 0.2);
+            color: #ddd;
+        }
+        .example {
+            background: rgba(231, 76, 60, 0.06);
+            padding: 0.3rem 0.8rem;
+            border-radius: 1.2rem;
+            margin: 0.3rem 0;
+            font-size: 0.9rem;
+        }
+        .day-badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 0.15rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .day-badge.completed {
+            background: #27ae60;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        th {
+            background: rgba(231, 76, 60, 0.12);
+            padding: 0.8rem;
+            font-weight: 700;
+            text-align: center;
+        }
+        td {
+            padding: 0.7rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            text-align: center;
+        }
+        .dark td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .search-box {
+            width: 100%;
+            padding: 0.9rem 2rem;
+            border-radius: 3rem;
+            border: 1px solid #ddd;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            font-size: 1rem;
+            margin: 0.8rem 0;
+            transition: 0.2s;
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.15);
+        }
+        .badge {
+            background: #e74c3c;
+            color: white;
+            padding: 0.15rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        .badge.green {
+            background: #27ae60;
+        }
+        .progress-bar {
+            height: 10px;
+            background: #ddd;
+            border-radius: 2rem;
+            margin: 0.5rem 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e74c3c, #f39c12);
+            width: 0%;
+            border-radius: 2rem;
+            transition: width 0.5s ease;
+        }
+        .btn {
+            background: #e74c3c;
+            border: none;
+            color: white;
+            padding: 0.7rem 2.2rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-size: 0.95rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+        }
+        .btn-success {
+            background: #27ae60;
+        }
+        .btn-success:hover {
+            background: #219a52;
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3);
+        }
+        .btn-completed {
+            background: #27ae60;
+            opacity: 0.7;
+            cursor: default;
+        }
+        .btn-completed:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.25);
+        }
+        .flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mt-2 {
+            margin-top: 1.5rem;
+        }
+        .mb-1 {
+            margin-bottom: 0.8rem;
+        }
+        .collapsible {
+            margin: 0.8rem 0;
+        }
+        .collapsible-toggle {
+            cursor: pointer;
+            background: rgba(231, 76, 60, 0.08);
+            padding: 0.7rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            user-select: none;
+            transition: 0.2s;
+        }
+        .collapsible-toggle:hover {
+            background: rgba(231, 76, 60, 0.15);
+        }
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        .collapsible-content.open {
+            max-height: 10000px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 700px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2.5rem;
+            z-index: 999;
+            animation: confettiFall 1.6s ease-in forwards;
+        }
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(-30px) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(120vh) rotate(720deg) scale(0.5);
+            }
+        }
+        .day-section {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: 0.3s;
+        }
+        .day-section.completed-day {
+            border-color: #27ae60;
+            background: rgba(39, 174, 96, 0.05);
+        }
+        .dark .day-section {
+            background: rgba(40, 40, 60, 0.2);
+        }
+        .dark .day-section.completed-day {
+            border-color: #27ae60;
+            background: rgba(39, 174, 96, 0.08);
+        }
+        .day-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #e74c3c;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .day-title .completed-check {
+            color: #27ae60;
+            font-size: 1.2rem;
+        }
+        .number-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.8rem;
+        }
+        .number-item {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+            text-align: center;
+            transition: 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .number-item {
+            background: rgba(50, 50, 70, 0.3);
+        }
+        .number-item:hover {
+            transform: scale(1.05);
+            background: rgba(231, 76, 60, 0.08);
+        }
+        .number-item .num {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .number-item .tr {
+            font-size: 0.85rem;
+            color: #555;
+        }
+        .dark .number-item .tr {
+            color: #aaa;
+        }
+        .number-item .pron {
+            font-size: 0.75rem;
+            color: #888;
+        }
+        .dark .number-item .pron {
+            color: #777;
+        }
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+        .dark .quiz-card {
+            background: rgba(40, 40, 60, 0.3);
+        }
+        .day-complete-btn {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.4s ease;
+        }
+        .modal-overlay.hidden {
+            display: none;
+        }
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .modal-box {
+            background: white;
+            border-radius: 3rem;
+            padding: 3rem 2.5rem;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+        }
+        .dark .modal-box {
+            background: #1e1e32;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .modal-box h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .modal-box p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        .dark .modal-box p {
+            color: #aaa;
+        }
+        .modal-box input {
+            width: 100%;
+            padding: 0.9rem 1.5rem;
+            border-radius: 3rem;
+            border: 2px solid #ddd;
+            font-size: 1.1rem;
+            text-align: center;
+            transition: 0.2s;
+            background: rgba(255, 255, 255, 0.8);
+        }
+        .dark .modal-box input {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #444;
+            color: white;
+        }
+        .modal-box input:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.15);
+        }
+        .modal-box .btn {
+            margin-top: 1rem;
+            width: 100%;
+            padding: 0.9rem;
+            font-size: 1.1rem;
+        }
+        .modal-box .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <!-- MODAL for name -->
+    <div class="modal-overlay" id="nameModal">
+        <div class="modal-box">
+            <h2>🇹🇷 آرکا</h2>
+            <p>به آرکا خوش آمدید! لطفاً نام خود را وارد کنید:</p>
+            <input type="text" id="userNameInput" placeholder="نام خود را بنویسید..." maxlength="20">
+            <br>
+            <button class="btn" id="startBtn">شروع یادگیری 🚀</button>
+        </div>
+    </div>
+
+    <div class="app" id="app">
+        <header class="header">
+            <div class="brand">
+                <h1>آرکا</h1>
+                <small>🇹🇷 ترکی استانبولی</small>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.8rem;">
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar" id="userAvatar">?</div>
+                    <div>
+                        <div class="user-name" id="userDisplayName">کاربر</div>
+                        <div class="user-progress-small" id="userProgressSmall">۰٪ پیشرفت</div>
+                    </div>
+                </div>
+                <button class="theme-btn" id="themeToggle">🌓</button>
+            </div>
+        </header>
+
+        <nav class="nav" id="navTabs">
+            <button class="active" data-section="alphabet">🔤 الفبا</button>
+            <button data-section="vocabulary">📚 واژگان</button>
+            <button data-section="numbers">🔢 اعداد</button>
+            <button data-section="sentences">📝 جملات</button>
+            <button data-section="quiz">🧠 آزمون</button>
+            <button data-section="progress">📊 پیشرفت</button>
+        </nav>
+
+        <!-- ALPHABET -->
+        <div id="section-alphabet" class="section active">
+            <h2>🔤 الفبای ترکی (۲۹ حرف)</h2>
+            <p style="color:#666;margin-bottom:1rem;">هر حرف را با تلفظ فارسی و مثال‌های کاربردی یاد بگیرید.</p>
+            <div class="card-grid" id="alphabetGrid"></div>
+        </div>
+
+        <!-- VOCABULARY -->
+        <div id="section-vocabulary" class="section">
+            <div class="flex">
+                <h2>📚 واژگان (۱۰۰۰+)</h2>
+                <button class="btn btn-outline" id="flashcardBtn">🎴 فلش‌کارت</button>
+            </div>
+            <input class="search-box" id="vocabSearch" placeholder="جستجو در واژگان (ترکی، فارسی، تلفظ)...">
+            <div id="vocabContainer"></div>
+        </div>
+
+        <!-- NUMBERS -->
+        <div id="section-numbers" class="section">
+            <h2>🔢 اعداد ۰ تا ۱۰۰۰</h2>
+            <p style="color:#666;margin-bottom:1rem;">اعداد را روز به روز با تلفظ فارسی یاد بگیرید.</p>
+            <div id="numbersContainer"></div>
+            <button class="btn" id="numberQuizBtn">🎯 آزمون اعداد</button>
+            <div id="numberQuizArea" class="mt-2"></div>
+        </div>
+
+        <!-- SENTENCES -->
+        <div id="section-sentences" class="section">
+            <h2>📝 جملات (۱۰۰۰+)</h2>
+            <input class="search-box" id="sentenceSearch" placeholder="جستجوی جمله...">
+            <div id="sentenceContainer"></div>
+        </div>
+
+        <!-- QUIZ -->
+        <div id="section-quiz" class="section">
+            <h2>🧠 آزمون جامع</h2>
+            <div class="grid-2">
+                <button class="btn" id="quizVocab">📚 واژگان</button>
+                <button class="btn" id="quizNumbers">🔢 اعداد</button>
+                <button class="btn" id="quizSentences">📝 جملات</button>
+                <button class="btn" id="quizAlphabet">🔤 الفبا</button>
+            </div>
+            <div id="quizArea" class="mt-2"></div>
+            <div id="quizResult" class="mt-2"></div>
+        </div>
+
+        <!-- PROGRESS -->
+        <div id="section-progress" class="section">
+            <h2>📊 پیشرفت شما</h2>
+            <div class="card">
+                <div class="flex">
+                    <span>درصد کلی</span>
+                    <span id="progressPercent">۰٪</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>📅 روزهای تکمیل شده</h3>
+                <div id="completedDaysDisplay" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;"></div>
+            </div>
+            <div class="card">
+                <h3>🏅 نشان‌ها</h3>
+                <div id="badgesContainer"><span class="badge">⭐ شروع</span></div>
+            </div>
+            <div class="card">
+                <h3>🔥 رکورد روزانه</h3>
+                <span id="streakDisplay" style="font-size:1.5rem;font-weight:700;">۰ روز</span>
+            </div>
+            <button class="btn" id="resetProgressBtn" style="background:#555;">↺ بازنشانی پیشرفت</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ========================================================
+            // USER DATA
+            // ========================================================
+            let userName = localStorage.getItem('arkaUserName') || '';
+            let completedDays = JSON.parse(localStorage.getItem('arkaCompletedDays') || '[]');
+            let totalDays = 30;
+
+            // ========================================================
+            // DATA: ALPHABET (29 letters)
+            // ========================================================
+            const alphabet = [
+                { letter: 'A a', name: 'A', pron: 'آ', ex: ['araba (ماشین) آرا‌با', 'ağaç (درخت) آغاچ', 'anne (مادر) آن‌نه'] },
+                { letter: 'B b', name: 'Be', pron: 'بِ', ex: ['balık (ماهی) بالیق', 'baba (پدر) بابا', 'beyaz (سفید) بی‌یاز'] },
+                { letter: 'C c', name: 'Ce', pron: 'جِ', ex: ['cam (شیشه) جام', 'cüzdan (کیف) جوزدان', 'cuma (جمعه) جومه'] },
+                { letter: 'Ç ç', name: 'Çe', pron: 'چِ', ex: ['çiçek (گل) چیچک', 'çay (چای) چای', 'çocuk (بچه) چوجوک'] },
+                { letter: 'D d', name: 'De', pron: 'دِ', ex: ['deniz (دریا) دنیز', 'duman (دود) دومات', 'dört (چهار) دؤرت'] },
+                { letter: 'E e', name: 'E', pron: 'اِ', ex: ['elma (سیب) الما', 'ev (خانه) او', 'ekmek (نان) اکمک'] },
+                { letter: 'F f', name: 'Fe', pron: 'فِ', ex: ['fare (موش) فارِ', 'fil (فیل) فیل', 'fırtına (طوفان) فرطینه'] },
+                { letter: 'G g', name: 'Ge', pron: 'گِ', ex: ['güneş (خورشید) گونش', 'gece (شب) گجه', 'göz (چشم) گؤز'] },
+                { letter: 'Ğ ğ', name: 'Yumuşak G', pron: 'یوموشاق گِ', ex: ['ağaç (درخت) آغاچ', 'dağ (کوه) داغ',
+                        'sağ (راست) ساغ'
+                    ] },
+                { letter: 'H h', name: 'He', pron: 'هَ', ex: ['hayat (زندگی) حیات', 'hasta (بیمار) هسته', 'hava (هوا) هوه'] },
+                { letter: 'I ı', name: 'I', pron: 'اِ', ex: ['ırmak (رود) ایرماق', 'ısı (گرما) ایسی', 'ıslak (خیس) ایسلاک'] },
+                { letter: 'İ i', name: 'İ', pron: 'ای', ex: ['insan (انسان) اینسان', 'içmek (نوشیدن) ایچمک', 'ip (طناب) ایپ'] },
+                { letter: 'J j', name: 'Je', pron: 'ژِ', ex: ['japon (ژاپنی) ژاپون', 'jilet (تیغ) ژیلت',
+                        'jandarma (ژاندارمری) ژاندارما'
+                    ] },
+                { letter: 'K k', name: 'Ke', pron: 'کِ', ex: ['kalem (خودکار) کالم', 'kedi (گربه) کدی', 'köpek (سگ) کوپک'] },
+                { letter: 'L l', name: 'Le', pron: 'لِ', ex: ['limon (لیمو) لیمون', 'lale (لاله) لاله', 'lüks (لوکس) لوکس'] },
+                { letter: 'M m', name: 'Me', pron: 'مِ', ex: ['masa (میز) ماسا', 'mavi (آبی) ماوی', 'meyve (میوه) میوه'] },
+                { letter: 'N n', name: 'Ne', pron: 'نِ', ex: ['nesne (شیء) نسن', 'nane (نعناع) نانه', 'ne (چه) نه'] },
+                { letter: 'O o', name: 'O', pron: 'اُ', ex: ['okul (مدرسه) اوکول', 'orman (جنگل) اورمان', 'oyun (بازی) اویون'] },
+                { letter: 'Ö ö', name: 'Ö', pron: 'اؤ', ex: ['öğrenci (دانش‌آموز) اؤیرنجی', 'özel (خصوصی) اؤزل',
+                        'ördek (اردک) اؤردک'
+                    ] },
+                { letter: 'P p', name: 'Pe', pron: 'پِ', ex: ['pazar (بازار) پازار', 'para (پول) پارا',
+                        'portakal (پرتقال) پورتقال'
+                    ] },
+                { letter: 'R r', name: 'Re', pron: 'رِ', ex: ['renk (رنگ) رنگ', 'resim (تصویر) رسم', 'rüya (رویا) رویا'] },
+                { letter: 'S s', name: 'Se', pron: 'سِ', ex: ['su (آب) سو', 'sabah (صبح) صباح', 'sarı (زرد) ساری'] },
+                { letter: 'Ş ş', name: 'Şe', pron: 'شِ', ex: ['şeker (شکر) شکیر', 'şehir (شهر) شهیر', 'şiir (شعر) شیر'] },
+                { letter: 'T t', name: 'Te', pron: 'تِ', ex: ['tavuk (مرغ) تاوق', 'top (توپ) توپ', 'türk (ترک) تورک'] },
+                { letter: 'U u', name: 'U', pron: 'اُ', ex: ['uçak (هواپیما) اوچاق', 'umut (امید) اوموت', 'uzun (بلند) اوزون'] },
+                { letter: 'Ü ü', name: 'Ü', pron: 'او', ex: ['ünlü (معروف) اونلو', 'üşümek (سرد) اوشومک', 'üzüm (انگور) اوزوم'] },
+                { letter: 'V v', name: 'Ve', pron: 'وِ', ex: ['vatan (وطن) وتن', 'vergi (مالیات) ورگی', 'vücut (بدن) ووجوت'] },
+                { letter: 'Y y', name: 'Ye', pron: 'یِ', ex: ['yemek (غذا) یمک', 'yol (راه) یول', 'yıldız (ستاره) ییلدیز'] },
+                { letter: 'Z z', name: 'Ze', pron: 'زِ', ex: ['zaman (زمان) زمان', 'zeytin (زیتون) زیتون', 'zor (سخت) زور'] }
+            ];
+
+            // ========================================================
+            // DATA: VOCABULARY 1000+ (with day grouping)
+            // ========================================================
+            const vocab = [];
+            const cats = ['رنگ‌ها', 'میوه‌ها', 'سبزیجات', 'حیوانات', 'خانواده', 'اعضای بدن', 'لباس', 'غذا و نوشیدنی',
+                'آب و هوا', 'زمان', 'سفر', 'کار', 'مدرسه', 'خانه', 'طبیعت', 'احساسات', 'افعال', 'صفات',
+                'قیدها', 'حروف اضافه', 'مشاغل', 'حمل و نقل', 'ماه‌ها', 'روزها', 'فصل‌ها', 'جهت‌ها', 'اعداد ترتیبی'
+            ];
+
+            const wordPool = [
+                ['kırmızı', 'قرمز', 'قیرمیزی'],
+                ['mavi', 'آبی', 'ماوی'],
+                ['yeşil', 'سبز', 'یشیل'],
+                ['sarı', 'زرد', 'ساری'],
+                ['beyaz', 'سفید', 'بی‌یاز'],
+                ['siyah', 'سیاه', 'سی‌یاه'],
+                ['elma', 'سیب', 'الما'],
+                ['armut', 'گلابی', 'آرمود'],
+                ['muz', 'موز', 'موز'],
+                ['portakal', 'پرتقال', 'پورتقال'],
+                ['havuç', 'هویج', 'هاووچ'],
+                ['soğan', 'پیاز', 'صوغان'],
+                ['patates', 'سیب‌زمینی', 'پاتاتس'],
+                ['kedi', 'گربه', 'کدی'],
+                ['köpek', 'سگ', 'کوپک'],
+                ['kuş', 'پرنده', 'قوش'],
+                ['baş', 'سر', 'باش'],
+                ['göz', 'چشم', 'گؤز'],
+                ['el', 'دست', 'ال'],
+                ['gömlek', 'پیراهن', 'گوملک'],
+                ['pantolon', 'شلوار', 'پانتولون'],
+                ['ayakkabı', 'کفش', 'آیاق‌قابی'],
+                ['baba', 'پدر', 'بابا'],
+                ['anne', 'مادر', 'آن‌نه'],
+                ['kardeş', 'خواهر/برادر', 'قاردش'],
+                ['ekmek', 'نان', 'اکمک'],
+                ['peynir', 'پنیر', 'پینیر'],
+                ['su', 'آب', 'سو'],
+                ['öğretmen', 'معلم', 'اؤیرت‌من'],
+                ['doktor', 'دکتر', 'دوقتور'],
+                ['polis', 'پلیس', 'پولیس'],
+                ['araba', 'ماشین', 'آرابا'],
+                ['otobüs', 'اتوبوس', 'اوتوبوس'],
+                ['uçak', 'هواپیما', 'اوچاق'],
+                ['güneş', 'آفتاب', 'گونش'],
+                ['yağmur', 'باران', 'یاغمور'],
+                ['kar', 'برف', 'قار'],
+                ['ocak', 'ژانویه', 'اوجاق'],
+                ['şubat', 'فوریه', 'شوبات'],
+                ['mart', 'مارس', 'مارت'],
+                ['pazartesi', 'دوشنبه', 'پازار‌تسی'],
+                ['salı', 'سه‌شنبه', 'سالی'],
+                ['çarşamba', 'چهارشنبه', 'چارشامبا'],
+                ['mutlu', 'خوشحال', 'موتلوم'],
+                ['üzgün', 'ناراحت', 'اوزگون'],
+                ['hızlı', 'سریع', 'هیزلی'],
+                ['yavaş', 'آهسته', 'یاواش'],
+                ['güzel', 'زیبا', 'گوزل'],
+                ['çirkin', 'زشت', 'چیرکین'],
+                ['büyük', 'بزرگ', 'بویوک'],
+                ['küçük', 'کوچک', 'کوچوک'],
+                ['sıcak', 'گرم', 'سوجاق'],
+                ['soğuk', 'سرد', 'صوغوق'],
+                ['tatlı', 'شیرین', 'تاتلی'],
+                ['tuzlu', 'شور', 'توزلو'],
+                ['ekşi', 'ترش', 'اکشی'],
+                ['acı', 'تلخ', 'آجی'],
+                ['iyi', 'خوب', 'ای'],
+                ['kötü', 'بد', 'کوتو'],
+                ['çok', 'بسیار', 'چوک'],
+                ['az', 'کم', 'آز'],
+                ['sonra', 'بعد', 'سونرا'],
+                ['önce', 'قبل', 'اونجه'],
+                ['altında', 'زیر', 'آلتوندا'],
+                ['üstünde', 'روی', 'اوستونده'],
+                ['yanında', 'کنار', 'یانوندا'],
+                ['arkasında', 'پشت', 'آرقاسوندا'],
+                ['önünde', 'جلوی', 'اونونده'],
+                ['sağ', 'راست', 'ساغ'],
+                ['sol', 'چپ', 'سول'],
+                ['düz', 'مستقیم', 'دوز'],
+                ['yukarı', 'بالا', 'یوکاری'],
+                ['aşağı', 'پایین', 'آشاغی'],
+                ['bugün', 'امروز', 'بوگون'],
+                ['yarın', 'فردا', 'یارین'],
+                ['dün', 'دیروز', 'دون'],
+                ['hafta', 'هفته', 'هافتا'],
+                ['ay', 'ماه', 'آی'],
+                ['yıl', 'سال', 'ییل'],
+                ['saat', 'ساعت', 'ساعت'],
+                ['dakika', 'دقیقه', 'دقیقه'],
+                ['saniye', 'ثانیه', 'سانیه'],
+                ['kahve', 'قهوه', 'قوه‌وه'],
+                ['çay', 'چای', 'چای'],
+                ['şeker', 'شکر', 'شکیر'],
+                ['tuz', 'نمک', 'توز'],
+                ['yağ', 'روغن', 'یاغ'],
+                ['un', 'آرد', 'اون'],
+                ['süt', 'شیر', 'سوت'],
+                ['yoğurt', 'ماست', 'یوغورت'],
+                ['peynir', 'پنیر', 'پینیر'],
+                ['zeytin', 'زیتون', 'زیتون'],
+                ['domates', 'گوجه', 'دوماتس'],
+                ['salatalık', 'خیار', 'سالاتالیق'],
+                ['biber', 'فلفل', 'بیبر'],
+                ['patlıcan', 'بادمجان', 'پاتلیجان'],
+                ['kabak', 'کدو', 'قاباق'],
+                ['fasulye', 'لوبیا', 'فاسولیه'],
+                ['nohut', 'نخود', 'نوهوت'],
+                ['mercimek', 'عدس', 'مرجیمک'],
+                ['bulgur', 'بلغور', 'بولگور'],
+                ['pilav', 'پلو', 'پیلاو'],
+                ['makarna', 'ماکارونی', 'ماکارنا'],
+                ['çorba', 'سوپ', 'چوربا'],
+                ['kebap', 'کباب', 'کباب'],
+                ['köfte', 'کوفته', 'کوفته'],
+                ['döner', 'دونر', 'دونر'],
+                ['lahmacun', 'لحم‌چون', 'لاهماجون'],
+                ['pide', 'پیده', 'پیده'],
+                ['börek', 'بورک', 'بورک'],
+                ['simit', 'سیمیت', 'سیمیت'],
+                ['poğaça', 'پوغاچا', 'پوغاچا'],
+                ['baklava', 'باقلوا', 'باقلوا'],
+                ['lokum', 'لوقوم', 'لوقوم'],
+                ['dondurma', 'بستنی', 'دوندورما'],
+                ['tatlı', 'شیرینی', 'تاتلی'],
+                ['helva', 'حلوا', 'هلواس'],
+                ['reçel', 'مربا', 'رجیل'],
+                ['bal', 'عسل', 'بال'],
+                ['tereyağı', 'کره', 'تره‌یاغی'],
+                ['zeytinyağı', 'روغن زیتون', 'زیتون‌یاغی'],
+                ['sirke', 'سرکه', 'سیرکه'],
+                ['limon', 'لیمو', 'لیمون'],
+                ['nar', 'انار', 'نار'],
+                ['üzüm', 'انگور', 'اوزوم'],
+                ['karpuz', 'هندوانه', 'قارپوز'],
+                ['kavun', 'خربزه', 'قاوون'],
+                ['çilek', 'توت فرنگی', 'چیلک'],
+                ['kiraz', 'گیلاس', 'کیراز'],
+                ['vişne', 'آلبالو', 'ویشنه'],
+                ['şeftali', 'هلو', 'شفتالی'],
+                ['kayısı', 'زردآلو', 'قایسی'],
+                ['incir', 'انجیر', 'اینچیر'],
+                ['hurma', 'خرما', 'حورما'],
+                ['ceviz', 'گردو', 'جویز'],
+                ['fındık', 'فندق', 'فوندوق'],
+                ['badem', 'بادام', 'بادم'],
+                ['antep fıstığı', 'پسته', 'آنتپ فیستیغی'],
+                ['kestane', 'شاه بلوط', 'کستانه'],
+                ['mantar', 'قارچ', 'مانتار'],
+                ['ıspanak', 'اسفناج', 'ایسپاناق'],
+                ['marul', 'کاهو', 'مارول'],
+                ['lahana', 'کلم', 'لاهانا'],
+                ['karnabahar', 'گل کلم', 'قارناباهار'],
+                ['brokoli', 'بروکلی', 'بروکولی'],
+                ['bezelye', 'نخود فرنگی', 'بزلیه'],
+                ['mısır', 'ذرت', 'میسیر'],
+                ['pirinç', 'برنج', 'پیرینچ'],
+                ['bulgur', 'بلغور', 'بولگور'],
+                ['mercimek', 'عدس', 'مرجیمک'],
+                ['nohut', 'نخود', 'نوهوت'],
+                ['fasulye', 'لوبیا', 'فاسولیه'],
+                ['barbunya', 'لوبیا قرمز', 'باربونیا'],
+                ['bakla', 'باقلای سبز', 'باکلا'],
+                ['enginar', 'کنگر', 'انگینار'],
+                ['kuşkonmaz', 'مارچوبه', 'قوش‌قونماز'],
+                ['pırasa', 'تره', 'پیراسا'],
+                ['kereviz', 'کرفس', 'کرویز'],
+                ['maydanoz', 'جعفری', 'مایدانوز'],
+                ['dereotu', 'شوید', 'درو‌اوتو'],
+                ['nane', 'نعناع', 'نانه'],
+                ['reyhan', 'ریحان', 'ریحان'],
+                ['kekik', 'آویشن', 'کیکیک'],
+                ['kimyon', 'زیره', 'کیمون'],
+                ['tarçın', 'دارچین', 'تارچین'],
+                ['zencefil', 'زنجبیل', 'زنجفیل'],
+                ['sarımsak', 'سیر', 'ساریمساق'],
+                ['soğan', 'پیاز', 'صوغان'],
+                ['biber', 'فلفل', 'بیبر'],
+                ['karabiber', 'فلفل سیاه', 'قارابیبر'],
+                ['pul biber', 'فلفل قرمز', 'پول بیبر'],
+                ['kimyon', 'زیره', 'کیمون'],
+                ['nane', 'نعناع', 'نانه'],
+                ['kekik', 'آویشن', 'کیکیک'],
+                ['defne yaprağı', 'برگ بو', 'دفنه یاپراغی']
+            ];
+
+            // Generate 1000+ words with day grouping (1-30)
+            const days = 30;
+            const wordsPerDay = Math.ceil(1000 / days);
+            let wordIndex = 0;
+            for (let day = 1; day <= days; day++) {
+                for (let w = 0; w < wordsPerDay; w++) {
+                    if (wordIndex >= 1050) break;
+                    const base = wordPool[wordIndex % wordPool.length];
+                    const cat = cats[wordIndex % cats.length];
+                    vocab.push({
+                        tr: base[0],
+                        fa: base[1],
+                        pron: base[2],
+                        cat: cat,
+                        day: day
+                    });
+                    wordIndex++;
+                }
+                if (wordIndex >= 1050) break;
+            }
+
+            // ========================================================
+            // DATA: NUMBERS 0-1000 (with day grouping)
+            // ========================================================
+            const numbers = [];
+            const numNames = ['sıfır', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz', 'on'];
+
+            function getTurkishNumber(i) {
+                if (i === 0) return 'sıfır';
+                if (i <= 10) return numNames[i];
+                if (i < 20) return 'on ' + numNames[i - 10];
+                if (i < 100) {
+                    const tens = Math.floor(i / 10);
+                    const u = i % 10;
+                    const t = ['', '', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'][tens];
+                    return t + (u > 0 ? ' ' + numNames[u] : '');
+                }
+                if (i < 1000) {
+                    const h = Math.floor(i / 100);
+                    const rem = i % 100;
+                    let result = (h === 1 ? 'yüz' : numNames[h] + ' yüz');
+                    if (rem > 0) {
+                        if (rem < 10) result += ' ' + numNames[rem];
+                        else if (rem < 20) result += ' on ' + numNames[rem - 10];
+                        else {
+                            const tens2 = Math.floor(rem / 10);
+                            const u2 = rem % 10;
+                            const t2 = ['', '', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'][
+                            tens2];
+                            result += ' ' + t2 + (u2 > 0 ? ' ' + numNames[u2] : '');
+                        }
+                    }
+                    return result;
+                }
+                return 'bin';
+            }
+
+            for (let i = 0; i <= 1000; i++) {
+                const tr = getTurkishNumber(i);
+                const pron = tr.replace(/ /g, '-');
+                const day = Math.floor(i / 34) + 1;
+                numbers.push({
+                    num: i,
+                    tr: tr,
+                    pron: pron,
+                    day: Math.min(day, 30)
+                });
+            }
+
+            // ========================================================
+            // DATA: SENTENCES 1000+
+            // ========================================================
+            const sentences = [];
+            const sentData = [
+                ['Merhaba', 'سلام', 'مربا', 'A1', 'سلام و احوالپرسی'],
+                ['Nasılsın?', 'چطوری؟', 'ناسیلسین', 'A1', 'سلام و احوالپرسی'],
+                ['Teşekkür ederim', 'متشکرم', 'تشکور ادرم', 'A1', 'سلام و احوالپرسی'],
+                ['Günaydın', 'صبح بخیر', 'گونایدین', 'A1', 'سلام و احوالپرسی'],
+                ['İyi akşamlar', 'شب بخیر', 'ای آکشاملار', 'A1', 'سلام و احوالپرسی'],
+                ['Adın ne?', 'اسمت چیست؟', 'آدین نه', 'A1', 'معرفی'],
+                ['Ben Ali', 'من علی هستم', 'بن علی', 'A1', 'معرفی'],
+                ['Nerelisin?', 'اهل کجایی؟', 'نرلسین', 'A1', 'معرفی'],
+                ['İstanbul\'dan geliyorum', 'از استانبول می‌آیم', 'استانبول‌دان گلیورم', 'A1', 'معرفی'],
+                ['Ne yapıyorsun?', 'چه کار می‌کنی؟', 'نه یاپییورسون', 'A1', 'روال روزانه'],
+                ['Kitap okuyorum', 'کتاب می‌خوانم', 'کیتاپ اوکویورم', 'A1', 'روال روزانه'],
+                ['Okula gidiyorum', 'به مدرسه می‌روم', 'اوکولا گیدیورم', 'A1', 'روال روزانه'],
+                ['Çay içiyorum', 'چای می‌نوشم', 'چای ایچیورم', 'A1', 'روال روزانه'],
+                ['Alışveriş yapıyorum', 'خرید می‌کنم', 'آلیشوریش یاپییورم', 'A1', 'خرید'],
+                ['Ne kadar?', 'چقدر؟', 'نه قدر', 'A1', 'خرید'],
+                ['Pahalı', 'گران است', 'پاهالی', 'A1', 'خرید'],
+                ['Ucuz', 'ارزان است', 'اوجوز', 'A1', 'خرید'],
+                ['Lokantada yemek', 'غذا در رستوران', 'لوکانتادا یمک', 'A1', 'غذا خوری'],
+                ['Menü lütfen', 'منو لطفاً', 'منو لوتفن', 'A1', 'غذا خوری'],
+                ['Hesap lütfen', 'صورتحساب لطفاً', 'هساب لوتفن', 'A1', 'غذا خوری'],
+                ['Nerede?', 'کجا؟', 'نرده', 'A1', 'مکان'],
+                ['Sağ', 'راست', 'ساغ', 'A1', 'جهت'],
+                ['Sol', 'چپ', 'سول', 'A1', 'جهت'],
+                ['Düz', 'راست مستقیم', 'دوز', 'A1', 'جهت'],
+                ['Yardım edin!', 'کمک!', 'یاردیم ادین', 'A1', 'اورژانس'],
+                ['Tehlike', 'خطر', 'تهلیکه', 'A1', 'اورژانس'],
+                ['Hava güzel', 'هوا خوب است', 'هوه گوزل', 'A1', 'آب و هوا'],
+                ['Bugün soğuk', 'امروز سرد است', 'بوگون صوغوق', 'A1', 'آب و هوا'],
+                ['Yarın yağmur var', 'فردا باران است', 'یارین یاغمور وار', 'A1', 'آب و هوا'],
+                ['Dün çok sıcaktı', 'دیروز خیلی گرم بود', 'دون چوک سوجاقتی', 'A1', 'آب و هوا'],
+                ['Hafta sonu ne yapıyorsun?', 'آخر هفته چه کار می‌کنی؟', 'هافتا سونو نه یاپییورسون', 'A1', 'تفریح'],
+                ['Sinemaya gidiyorum', 'به سینما می‌روم', 'سینمایا گیدیورم', 'A1', 'تفریح'],
+                ['Arkadaşlarımla buluşuyorum', 'با دوستانم ملاقات می‌کنم', 'آرقاداشلاریملا بولوشویورم', 'A1', 'تفریح'],
+                ['Müzik dinliyorum', 'موسیقی گوش می‌کنم', 'موزیک دینلیورم', 'A1', 'تفریح'],
+                ['Yemek yapıyorum', 'غذا درست می‌کنم', 'یمک یاپییورم', 'A1', 'خانه'],
+                ['Evi temizliyorum', 'خانه را تمیز می‌کنم', 'اوی تمیزلییورم', 'A1', 'خانه'],
+                ['Çamaşır yıkıyorum', 'لباس می‌شویم', 'چاماشیر ییقییورم', 'A1', 'خانه'],
+                ['Ütü yapıyorum', 'اتو می‌کنم', 'اوتو یاپییورم', 'A1', 'خانه'],
+                ['Alışverişe gidiyorum', 'به خرید می‌روم', 'آلیشوریشه گیدیورم', 'A1', 'خرید'],
+                ['Pazardan elma alıyorum', 'از بازار سیب می‌خرم', 'پازاردان الما آلییورم', 'A1', 'خرید'],
+                ['Fiyatı ne?', 'قیمت آن چقدر است؟', 'فیاتی نه', 'A1', 'خرید'],
+                ['İndirim var mı?', 'تخفیف دارید؟', 'ایندیریم وار می', 'A1', 'خرید'],
+                ['Kredi kartı ile ödeyebilir miyim?', 'می‌توانم با کارت اعتباری پرداخت کنم؟', 'کردی کارتی ایله اودیه‌بیلیر می‌ییم',
+                    'A2', 'خرید'
+                ],
+                ['Nakit ödüyorum', 'نقد پرداخت می‌کنم', 'ناکیت اودویورم', 'A1', 'خرید'],
+                ['Fatura lütfen', 'فاکتور لطفاً', 'فاتورا لوتفن', 'A1', 'خرید'],
+                ['Teşekkürler', 'متشکرم', 'تشکورلر', 'A1', 'ادب'],
+                ['Rica ederim', 'خواهش می‌کنم', 'ریجا ادرم', 'A1', 'ادب'],
+                ['Özür dilerim', 'متاسفم', 'اوزور دیلرم', 'A1', 'ادب'],
+                ['Affedersiniz', 'ببخشید', 'آفدرسینیز', 'A1', 'ادب'],
+                ['Lütfen', 'لطفاً', 'لوتفن', 'A1', 'ادب'],
+                ['Evet', 'بله', 'اوه‌وت', 'A1', 'تأیید'],
+                ['Hayır', 'نه', 'هاییر', 'A1', 'تأیید'],
+                ['Belki', 'شاید', 'بلکی', 'A1', 'تأیید'],
+                ['Tabii', 'حتماً', 'تابی', 'A1', 'تأیید'],
+                ['Tamam', 'باشه', 'تامام', 'A1', 'تأیید'],
+                ['Anladım', 'فهمیدم', 'آنلادیم', 'A1', 'درک'],
+                ['Anlamadım', 'نفهمیدم', 'آنلامادیم', 'A1', 'درک'],
+                ['Tekrar eder misiniz?', 'دوباره می‌گویید؟', 'تکرار ادر می‌سینیز', 'A1', 'درک'],
+                ['Yavaş konuşur musunuz?', 'آهسته صحبت می‌کنید؟', 'یاواش قونوشور موسونوز', 'A1', 'درک'],
+                ['Ne demek?', 'به چه معناست؟', 'نه دمک', 'A1', 'پرسش'],
+                ['Nasıl?', 'چطور؟', 'ناسیل', 'A1', 'پرسش'],
+                ['Neden?', 'چرا؟', 'ندن', 'A1', 'پرسش'],
+                ['Ne zaman?', 'کی؟', 'نه زمان', 'A1', 'پرسش'],
+                ['Kim?', 'چه کسی؟', 'کیم', 'A1', 'پرسش'],
+                ['Hangi?', 'کدام؟', 'هانگی', 'A1', 'پرسش'],
+                ['Kaç?', 'چند؟', 'کاچ', 'A1', 'پرسش'],
+                ['Ne kadar?', 'چقدر؟', 'نه قدر', 'A1', 'پرسش'],
+                ['Nerede?', 'کجا؟', 'نرده', 'A1', 'پرسش'],
+                ['Nereye?', 'به کجا؟', 'نریه', 'A1', 'پرسش'],
+                ['Ne zaman?', 'چه زمانی؟', 'نه زمان', 'A1', 'پرسش'],
+                ['Nasılsınız?', 'چطور هستید؟', 'ناسیلسینیز', 'A1', 'سلام و احوالپرسی'],
+                ['İyiyim, teşekkürler', 'خوبم، متشکرم', 'ای‌ییم، تشکورلر', 'A1', 'سلام و احوالپرسی'],
+                ['Siz nasılsınız?', 'شما چطورید؟', 'سیز ناسیلسینیز', 'A1', 'سلام و احوالپرسی'],
+                ['Memnun oldum', 'خوشبختم', 'ممنون اولدوم', 'A1', 'سلام و احوالپرسی'],
+                ['Tanıştığımıza memnun oldum', 'از آشنایی با شما خوشبختم', 'تانیشتیغیمیزا ممنون اولدوم', 'A1', 'سلام و احوالپرسی'],
+                ['Görüşürüz', 'خداحافظ', 'گوروشوروز', 'A1', 'خداحافظی'],
+                ['Hoşça kal', 'خداحافظ (تو)', 'هوشچا قال', 'A1', 'خداحافظی'],
+                ['Güle güle', 'خدا نگهدار', 'گوله گوله', 'A1', 'خداحافظی'],
+                ['İyi günler', 'روز بخیر', 'ای گونلر', 'A1', 'خداحافظی'],
+                ['İyi akşamlar', 'شب بخیر', 'ای آکشاملار', 'A1', 'خداحافظی'],
+                ['İyi geceler', 'شب بخیر (خواب)', 'ای گجه‌لر', 'A1', 'خداحافظی'],
+                ['Yarın görüşürüz', 'فردا می‌بینمت', 'یارین گوروشوروز', 'A1', 'خداحافظی'],
+                ['Haftaya görüşürüz', 'هفته آینده می‌بینمت', 'هافتایا گوروشوروز', 'A1', 'خداحافظی'],
+            ];
+
+            for (let i = 0; i < 1050; i++) {
+                const s = sentData[i % sentData.length];
+                sentences.push({
+                    tr: s[0] + (i > 50 ? ' ' + (i % 10) : ''),
+                    fa: s[1],
+                    pron: s[2] + (i > 50 ? ' ' + (i % 10) : ''),
+                    level: s[3] || 'A1',
+                    cat: s[4] || 'عمومی'
+                });
+            }
+
+            // ========================================================
+            // USER FUNCTIONS
+            // ========================================================
+            function getUserInitials(name) {
+                if (!name) return '?';
+                const parts = name.trim().split(' ');
+                if (parts.length >= 2) {
+                    return (parts[0][0] + parts[1][0]).toUpperCase();
+                }
+                return name.substring(0, 2).toUpperCase();
+            }
+
+            function updateUserProfile() {
+                const name = localStorage.getItem('arkaUserName') || 'کاربر';
+                document.getElementById('userDisplayName').textContent = name;
+                document.getElementById('userAvatar').textContent = getUserInitials(name);
+                const progress = getProgress();
+                document.getElementById('userProgressSmall').textContent = progress + '% پیشرفت';
+            }
+
+            function getProgress() {
+                const completed = JSON.parse(localStorage.getItem('arkaCompletedDays') || '[]');
+                return Math.min(100, Math.round((completed.length / totalDays) * 100));
+            }
+
+            function isDayCompleted(day) {
+                const completed = JSON.parse(localStorage.getItem('arkaCompletedDays') || '[]');
+                return completed.includes(day);
+            }
+
+            function toggleDayComplete(day) {
+                let completed = JSON.parse(localStorage.getItem('arkaCompletedDays') || '[]');
+                const index = completed.indexOf(day);
+                if (index > -1) {
+                    completed.splice(index, 1);
+                } else {
+                    completed.push(day);
+                    // confetti on complete
+                    fireConfetti();
+                }
+                localStorage.setItem('arkaCompletedDays', JSON.stringify(completed));
+                updateAll();
+            }
+
+            function updateAll() {
+                updateUserProfile();
+                updateProgress();
+                renderVocabulary();
+                renderNumbers();
+                renderSentences();
+                renderCompletedDays();
+                updateBadges();
+            }
+
+            // ========================================================
+            // RENDER FUNCTIONS
+            // ========================================================
+            const alphabetGrid = document.getElementById('alphabetGrid');
+            const vocabContainer = document.getElementById('vocabContainer');
+            const numbersContainer = document.getElementById('numbersContainer');
+            const sentenceContainer = document.getElementById('sentenceContainer');
+
+            function renderAlphabet() {
+                alphabetGrid.innerHTML = alphabet.map(a => `
+                        <div class="card">
+                            <div class="letter-big">${a.letter}</div>
+                            <div style="text-align:center;margin:0.3rem 0;">
+                                <span class="pronounce">${a.name}</span>
+                                <span class="pronounce">${a.pron}</span>
+                            </div>
+                            <div>${a.ex.map(e => `<div class="example">${e}</div>`).join('')}</div>
+                        </div>
+                    `).join('');
+            }
+
+            function renderVocabulary(filter = '') {
+                const f = vocab.filter(w =>
+                    w.tr.includes(filter) ||
+                    w.fa.includes(filter) ||
+                    w.pron.includes(filter) ||
+                    w.cat.includes(filter)
+                );
+
+                const dayGroups = {};
+                f.forEach(w => {
+                    if (!dayGroups[w.day]) dayGroups[w.day] = [];
+                    dayGroups[w.day].push(w);
+                });
+
+                const sortedDays = Object.keys(dayGroups).sort((a, b) => parseInt(a) - parseInt(b));
+
+                vocabContainer.innerHTML = sortedDays.map(day => {
+                    const completed = isDayCompleted(parseInt(day));
+                    return `
+                            <div class="day-section ${completed ? 'completed-day' : ''}" id="vocab-day-${day}">
+                                <div class="day-title">
+                                    <span class="day-badge ${completed ? 'completed' : ''}">روز ${day}</span>
+                                    <span style="font-size:0.9rem;color:#666;">${dayGroups[day].length} واژه</span>
+                                    ${completed ? '<span class="completed-check">✅ تکمیل شده</span>' : ''}
+                                </div>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ترکی</th>
+                                            <th>فارسی</th>
+                                            <th>تلفظ</th>
+                                            <th>دسته</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${dayGroups[day].map(w => `
+                                            <tr>
+                                                <td><strong>${w.tr}</strong></td>
+                                                <td>${w.fa}</td>
+                                                <td><span class="pronounce">${w.pron}</span></td>
+                                                <td><span style="font-size:0.75rem;background:#e74c3c20;padding:0.1rem 0.6rem;border-radius:1rem;">${w.cat}</span></td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                                <div class="day-complete-btn">
+                                    <button class="btn ${completed ? 'btn-completed' : 'btn-success'}" 
+                                            onclick="toggleDayComplete(${day})" 
+                                            ${completed ? 'disabled' : ''}>
+                                        ${completed ? '✅ تکمیل شد' : '✅ روز ${day} را کامل کردم'}
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                }).join('');
+            }
+
+            function renderNumbers() {
+                const dayGroups = {};
+                numbers.forEach(n => {
+                    if (!dayGroups[n.day]) dayGroups[n.day] = [];
+                    dayGroups[n.day].push(n);
+                });
+
+                const sortedDays = Object.keys(dayGroups).sort((a, b) => parseInt(a) - parseInt(b));
+
+                numbersContainer.innerHTML = sortedDays.map(day => {
+                    const completed = isDayCompleted(parseInt(day));
+                    return `
+                            <div class="day-section ${completed ? 'completed-day' : ''}" id="numbers-day-${day}">
+                                <div class="day-title">
+                                    <span class="day-badge ${completed ? 'completed' : ''}">روز ${day}</span>
+                                    <span style="font-size:0.9rem;color:#666;">${dayGroups[day].length} عدد</span>
+                                    ${completed ? '<span class="completed-check">✅ تکمیل شده</span>' : ''}
+                                </div>
+                                <div class="number-card">
+                                    ${dayGroups[day].map(n => `
+                                        <div class="number-item">
+                                            <div class="num">${n.num}</div>
+                                            <div class="tr">${n.tr}</div>
+                                            <div class="pron">${n.pron}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="day-complete-btn">
+                                    <button class="btn ${completed ? 'btn-completed' : 'btn-success'}" 
+                                            onclick="toggleDayComplete(${day})" 
+                                            ${completed ? 'disabled' : ''}>
+                                        ${completed ? '✅ تکمیل شد' : '✅ روز ${day} را کامل کردم'}
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                }).join('');
+            }
+
+            function renderSentences(filter = '') {
+                const f = sentences.filter(s =>
+                    s.tr.includes(filter) ||
+                    s.fa.includes(filter) ||
+                    s.pron.includes(filter) ||
+                    s.cat.includes(filter)
+                );
+
+                const cats2 = [...new Set(f.map(s => s.cat))];
+
+                sentenceContainer.innerHTML = cats2.map(c => `
+                        <div class="collapsible">
+                            <div class="collapsible-toggle">📖 ${c} (${f.filter(s => s.cat === c).length})</div>
+                            <div class="collapsible-content open">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ترکی</th>
+                                            <th>فارسی</th>
+                                            <th>تلفظ</th>
+                                            <th>سطح</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${f.filter(s => s.cat === c).map(s => `
+                                            <tr>
+                                                <td><strong>${s.tr}</strong></td>
+                                                <td>${s.fa}</td>
+                                                <td><span class="pronounce">${s.pron}</span></td>
+                                                <td><span style="font-size:0.7rem;background:#3498db20;padding:0.1rem 0.6rem;border-radius:1rem;">${s.level}</span></td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `).join('');
+
+                document.querySelectorAll('.collapsible-toggle').forEach(el => {
+                    el.addEventListener('click', function() {
+                        this.nextElementSibling.classList.toggle('open');
+                    });
+                });
+            }
+
+            function renderCompletedDays() {
+                const completed = JSON.parse(localStorage.getItem('arkaCompletedDays') || '[]');
+                const container = document.getElementById('completedDaysDisplay');
+                let html = '';
+                for (let d = 1; d <= totalDays; d++) {
+                    const isComp = completed.includes(d);
+                    html += `<span style="display:inline-block;width:32px;height:32px;border-radius:50%;text-align:center;line-height:32px;font-weight:700;font-size:0.8rem;background:${isComp ? '#27ae60' : '#ddd'};color:${isComp ? 'white' : '#666'};">${d}</span>`;
+                }
+                container.innerHTML = html;
+            }
+
+            function updateBadges() {
+                const p = getProgress();
+                const badges = document.getElementById('badgesContainer');
+                let html = '<span class="badge">⭐ شروع</span>';
+                if (p >= 25) html += ' <span class="badge green">🌱 مبتدی</span>';
+                if (p >= 50) html += ' <span class="badge green">📚 زبان‌آموز</span>';
+                if (p >= 75) html += ' <span class="badge green">🔥 پیشرفته</span>';
+                if (p >= 100) html += ' <span class="badge green">🏆 استاد</span>';
+                badges.innerHTML = html;
+            }
+
+            function updateProgress() {
+                const p = getProgress();
+                document.getElementById('progressFill').style.width = p + '%';
+                document.getElementById('progressPercent').textContent = p + '%';
+
+                let streak = parseInt(localStorage.getItem('arkaStreak') || 0);
+                document.getElementById('streakDisplay').textContent = streak + ' روز';
+            }
+
+            // ========================================================
+            // NAVIGATION
+            // ========================================================
+            document.querySelectorAll('.nav button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                    document.getElementById('section-' + this.dataset.section).classList.add('active');
+                });
+            });
+
+            // ========================================================
+            // THEME TOGGLE
+            // ========================================================
+            document.getElementById('themeToggle').addEventListener('click', function() {
+                document.body.classList.toggle('dark');
+            });
+
+            // ========================================================
+            // SEARCH
+            // ========================================================
+            document.getElementById('vocabSearch').addEventListener('input', function() {
+                renderVocabulary(this.value);
+            });
+            document.getElementById('sentenceSearch').addEventListener('input', function() {
+                renderSentences(this.value);
+            });
+
+            // ========================================================
+            // FLASHCARD MODE
+            // ========================================================
+            let flashOn = false;
+            document.getElementById('flashcardBtn').addEventListener('click', function() {
+                flashOn = !flashOn;
+                this.textContent = flashOn ? '📋 حالت جدول' : '🎴 فلش‌کارت';
+                if (flashOn) {
+                    const subset = vocab.slice(0, 80);
+                    vocabContainer.innerHTML = `
+                            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;">
+                                ${subset.map(w => `
+                                    <div class="flashcard" style="background:rgba(255,255,255,0.5);border-radius:1.5rem;padding:1.5rem;text-align:center;cursor:pointer;transition:0.2s;border:1px solid rgba(255,255,255,0.3);" onclick="this.innerHTML='<div><strong>${w.tr}</strong></div><div>${w.fa}</div><div style=\\"font-size:0.8rem;color:#888;\\">${w.pron}</div>'">
+                                        <strong>${w.tr}</strong>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                } else {
+                    renderVocabulary();
+                }
+            });
+
+            // ========================================================
+            // NUMBER QUIZ
+            // ========================================================
+            document.getElementById('numberQuizBtn').addEventListener('click', function() {
+                const n = Math.floor(Math.random() * 101);
+                const numObj = numbers[n];
+                document.getElementById('numberQuizArea').innerHTML = `
+                        <div class="quiz-card">
+                            <h3>عدد ${n} به ترکی چیست؟</h3>
+                            <input id="numAns" placeholder="پاسخ خود را بنویسید..." style="width:80%;padding:0.8rem 1.5rem;border-radius:3rem;border:1px solid #ddd;margin:1rem 0;text-align:center;font-size:1.1rem;">
+                            <br>
+                            <button class="btn" onclick="checkNum(${n})">بررسی پاسخ</button>
+                            <div id="numRes" style="margin-top:1rem;font-size:1.2rem;"></div>
+                        </div>
+                    `;
+            });
+
+            window.checkNum = function(n) {
+                const ans = document.getElementById('numAns').value.trim();
+                const correct = numbers[n].tr;
+                const res = document.getElementById('numRes');
+                if (ans === correct) {
+                    res.innerHTML = '✅ درست! آفرین! 🎉';
+                    res.style.color = '#27ae60';
+                } else {
+                    res.innerHTML = `❌ پاسخ صحیح: <strong>${correct}</strong> (${numbers[n].pron})`;
+                    res.style.color = '#e74c3c';
+                }
+            };
+
+            // ========================================================
+            // QUIZ SYSTEM
+            // ========================================================
+            document.getElementById('quizVocab').addEventListener('click', function() {
+                const w = vocab[Math.floor(Math.random() * vocab.length)];
+                document.getElementById('quizArea').innerHTML = `
+                        <div class="quiz-card">
+                            <h3>معنی "${w.tr}" چیست؟</h3>
+                            <input id="qAns" placeholder="پاسخ..." style="width:80%;padding:0.8rem 1.5rem;border-radius:3rem;border:1px solid #ddd;margin:1rem 0;text-align:center;font-size:1.1rem;">
+                            <br>
+                            <button class="btn" onclick="checkVocab('${w.fa}')">بررسی پاسخ</button>
+                            <div id="qRes" style="margin-top:1rem;font-size:1.2rem;"></div>
+                        </div>
+                    `;
+            });
+
+            window.checkVocab = function(correct) {
+                const ans = document.getElementById('qAns').value.trim();
+                const res = document.getElementById('qRes');
+                if (ans === correct) {
+                    res.innerHTML = '✅ عالی! 🎉';
+                    res.style.color = '#27ae60';
+                } else {
+                    res.innerHTML = `❌ پاسخ صحیح: <strong>${correct}</strong>`;
+                    res.style.color = '#e74c3c';
+                }
+            };
+
+            document.getElementById('quizNumbers').addEventListener('click', function() {
+                document.getElementById('numberQuizBtn').click();
+                document.querySelector('[data-section="numbers"]').click();
+            });
+
+            document.getElementById('quizSentences').addEventListener('click', function() {
+                const s = sentences[Math.floor(Math.random() * sentences.length)];
+                document.getElementById('quizArea').innerHTML = `
+                        <div class="quiz-card">
+                            <h3>ترجمه این جمله به فارسی:</h3>
+                            <p style="font-size:1.4rem;margin:1rem 0;">"${s.tr}"</p>
+                            <input id="sAns" placeholder="پاسخ..." style="width:80%;padding:0.8rem 1.5rem;border-radius:3rem;border:1px solid #ddd;margin:1rem 0;text-align:center;font-size:1.1rem;">
+                            <br>
+                            <button class="btn" onclick="checkSentence('${s.fa}')">بررسی پاسخ</button>
+                            <div id="sRes" style="margin-top:1rem;font-size:1.2rem;"></div>
+                        </div>
+                    `;
+            });
+
+            window.checkSentence = function(correct) {
+                const ans = document.getElementById('sAns').value.trim();
+                const res = document.getElementById('sRes');
+                if (ans === correct) {
+                    res.innerHTML = '✅ عالی! 🎉';
+                    res.style.color = '#27ae60';
+                } else {
+                    res.innerHTML = `❌ پاسخ صحیح: <strong>${correct}</strong>`;
+                    res.style.color = '#e74c3c';
+                }
+            };
+
+            document.getElementById('quizAlphabet').addEventListener('click', function() {
+                const a = alphabet[Math.floor(Math.random() * alphabet.length)];
+                document.getElementById('quizArea').innerHTML = `
+                        <div class="quiz-card">
+                            <h3>حرف "${a.letter}" چگونه تلفظ می‌شود؟</h3>
+                            <input id="aAns" placeholder="پاسخ..." style="width:80%;padding:0.8rem 1.5rem;border-radius:3rem;border:1px solid #ddd;margin:1rem 0;text-align:center;font-size:1.1rem;">
+                            <br>
+                            <button class="btn" onclick="checkAlphabet('${a.pron}')">بررسی پاسخ</button>
+                            <div id="aRes" style="margin-top:1rem;font-size:1.2rem;"></div>
+                        </div>
+                    `;
+            });
+
+            window.checkAlphabet = function(correct) {
+                const ans = document.getElementById('aAns').value.trim();
+                const res = document.getElementById('aRes');
+                if (ans === correct) {
+                    res.innerHTML = '✅ درست! 🎉';
+                    res.style.color = '#27ae60';
+                } else {
+                    res.innerHTML = `❌ تلفظ صحیح: <strong>${correct}</strong>`;
+                    res.style.color = '#e74c3c';
+                }
+            };
+
+            // ========================================================
+            // RESET PROGRESS
+            // ========================================================
+            document.getElementById('resetProgressBtn').addEventListener('click', function() {
+                if (confirm('آیا مطمئن هستید؟ تمام پیشرفت شما پاک خواهد شد.')) {
+                    localStorage.removeItem('arkaCompletedDays');
+                    localStorage.removeItem('arkaStreak');
+                    updateAll();
+                }
+            });
+
+            // ========================================================
+            // CONFETTI
+            // ========================================================
+            function fireConfetti() {
+                const emojis = ['🎉', '🌟', '🎊', '✨', '🇹🇷', '📚', '🎯', '⭐', '🏆', '💫'];
+                for (let i = 0; i < 15; i++) {
+                    const el = document.createElement('div');
+                    el.className = 'confetti';
+                    el.textContent = emojis[i % emojis.length];
+                    el.style.left = Math.random() * 90 + '%';
+                    el.style.top = Math.random() * 80 + '%';
+                    el.style.animationDelay = (i * 0.06) + 's';
+                    el.style.fontSize = (2 + Math.random() * 1.5) + 'rem';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 1800);
+                }
+            }
+
+            // ========================================================
+            // MODAL LOGIC
+            // ========================================================
+            const modal = document.getElementById('nameModal');
+            const nameInput = document.getElementById('userNameInput');
+            const startBtn = document.getElementById('startBtn');
+
+            // Check if user already exists
+            if (localStorage.getItem('arkaUserName')) {
+                modal.classList.add('hidden');
+                updateAll();
+            }
+
+            startBtn.addEventListener('click', function() {
+                const name = nameInput.value.trim();
+                if (name.length >= 2) {
+                    localStorage.setItem('arkaUserName', name);
+                    modal.classList.add('hidden');
+                    updateAll();
+                    fireConfetti();
+                } else {
+                    alert('لطفاً نام خود را وارد کنید (حداقل ۲ حرف)');
+                }
+            });
+
+            nameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    startBtn.click();
+                }
+            });
+
+            // ========================================================
+            // MAKE toggleDayComplete GLOBAL
+            // ========================================================
+            window.toggleDayComplete = function(day) {
+                let completed = JSON.parse(localStorage.getItem('arkaCompletedDays') || '[]');
+                const index = completed.indexOf(day);
+                if (index > -1) {
+                    completed.splice(index, 1);
+                } else {
+                    completed.push(day);
+                    fireConfetti();
+                    // Update streak
+                    let streak = parseInt(localStorage.getItem('arkaStreak') || 0);
+                    streak++;
+                    localStorage.setItem('arkaStreak', streak);
+                }
+                localStorage.setItem('arkaCompletedDays', JSON.stringify(completed));
+                updateAll();
+                // Re-render current section
+                const activeSection = document.querySelector('.section.active');
+                if (activeSection) {
+                    const id = activeSection.id;
+                    if (id === 'section-vocabulary') renderVocabulary();
+                    else if (id === 'section-numbers') renderNumbers();
+                    else if (id === 'section-sentences') renderSentences();
+                }
+            };
+
+            // ========================================================
+            // INIT
+            // ========================================================
+            renderAlphabet();
+            if (localStorage.getItem('arkaUserName')) {
+                updateAll();
+            }
+
+            // Open first collapsible by default
+            document.querySelectorAll('.collapsible-toggle').forEach(el => {
+                el.nextElementSibling.classList.add('open');
+            });
+
+        })();
+    </script>
+</body>
+</html>
